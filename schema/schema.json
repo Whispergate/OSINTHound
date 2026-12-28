@@ -1,0 +1,419 @@
+{
+  "schema": {
+    "name": "OSINTHound",
+    "display_name": "OSINTHound",
+    "version": "v0.1.0",
+    "namespace": "OS",
+    "source_kind": "OSINTHound"
+  },
+  "node_kinds": [
+    {
+      "name": "OS_Person",
+      "display_name": "OSINT Person",
+      "description": "A natural person identified from public sources: people-search brokers, social profiles, filings, or cross-referenced leaks.",
+      "is_display_kind": true,
+      "icon": "user",
+      "color": "#c62828",
+      "info": {
+        "overview": {
+          "title": "Overview",
+          "position": 1,
+          "markdown": {
+            "content": "A natural person collected from public sources such as people-search brokers, court records, social profiles, or corporate filings. Every OS_HasAccount edge leaving this node is an identity pivot: the OSINT persona becomes an AD user, Entra account, or GitHub org already present in the BloodHound graph."
+          }
+        }
+      }
+    },
+    {
+      "name": "OS_Org",
+      "display_name": "OSINT Organization",
+      "description": "A company or organization identified from corporate registries, filings, or the target's own public footprint.",
+      "is_display_kind": true,
+      "icon": "building",
+      "color": "#5c6bc0",
+      "info": {
+        "overview": {
+          "title": "Overview",
+          "position": 1,
+          "markdown": {
+            "content": "An organization from corporate registries, filings, or the target's own footprint. OS_OwnsDomain edges from here map which internet infrastructure belongs to the organization, and OS_WorksAt edges land here from collected personnel."
+          }
+        }
+      }
+    },
+    {
+      "name": "OS_Email",
+      "display_name": "OSINT Email",
+      "description": "An email address observed in public data, breach corpora, or the target's naming pattern.",
+      "is_display_kind": true,
+      "icon": "envelope",
+      "color": "#f4b400",
+      "info": {
+        "overview": {
+          "title": "Overview",
+          "position": 1,
+          "markdown": {
+            "content": "An email address from public data, breach confirmation, or an organizational naming pattern. An OS_BreachedIn edge on this node is confirmed exposure, not a stored credential: breach data is confirm-only and no login is ever attempted."
+          }
+        }
+      }
+    },
+    {
+      "name": "OS_Phone",
+      "display_name": "OSINT Phone",
+      "description": "A phone number in E.164 form, collected from public directories, social profiles, or broker data.",
+      "is_display_kind": true,
+      "icon": "phone",
+      "color": "#00897b",
+      "info": {
+        "overview": {
+          "title": "Overview",
+          "position": 1,
+          "markdown": {
+            "content": "A phone number normalized to E.164 form. Phones attribute accounts and locations and support SIM-layer pivots, but they rarely carry attack paths on their own; they are identity glue."
+          }
+        }
+      }
+    },
+    {
+      "name": "OS_Username",
+      "display_name": "OSINT Username",
+      "description": "A username handle observed on one or more platforms, lowercased to its canonical form.",
+      "is_display_kind": true,
+      "icon": "id-badge",
+      "color": "#7b1fa2",
+      "info": {
+        "overview": {
+          "title": "Overview",
+          "position": 1,
+          "markdown": {
+            "content": "A handle observed on one or more platforms, kept in lowercased canonical form so enumeration across platforms dedupes. Only verified profiles are promoted here; unverified enumeration rows stay artifacts."
+          }
+        }
+      }
+    },
+    {
+      "name": "OS_Account",
+      "display_name": "OSINT Account",
+      "description": "An account on a named platform, attributed to a person or username by verified collection.",
+      "is_display_kind": true,
+      "icon": "address-card",
+      "color": "#3949ab",
+      "info": {
+        "overview": {
+          "title": "Overview",
+          "position": 1,
+          "markdown": {
+            "content": "An account on a named platform, with the platform in its attributes. OS_RegistersEmail edges from here expose which addresses registered it, and OS_HasAccount edges tie it back to a person."
+          }
+        }
+      }
+    },
+    {
+      "name": "OS_Domain",
+      "display_name": "OSINT Domain",
+      "description": "A registrable domain owned or used by the target.",
+      "is_display_kind": true,
+      "icon": "globe",
+      "color": "#1565c0",
+      "info": {
+        "overview": {
+          "title": "Overview",
+          "position": 1,
+          "markdown": {
+            "content": "A registrable domain owned or used by the target. OS_OwnsDomain marks attribution, OS_ResolvesTo carries DNS reality, and OS_IssuedCertFor links certificates whose SAN entries include it."
+          }
+        }
+      }
+    },
+    {
+      "name": "OS_Subdomain",
+      "display_name": "OSINT Subdomain",
+      "description": "A subdomain of a collected domain, discovered by passive enumeration.",
+      "is_display_kind": true,
+      "icon": "sitemap",
+      "color": "#0288d1",
+      "info": {
+        "overview": {
+          "title": "Overview",
+          "position": 1,
+          "markdown": {
+            "content": "A subdomain found by passive enumeration such as certificate transparency logs or passive DNS. Subdomains resolve to the same attack surface as their parent: every OS_ResolvesTo edge from one is an entry into the infrastructure graph."
+          }
+        }
+      }
+    },
+    {
+      "name": "OS_IPAddress",
+      "display_name": "OSINT IP Address",
+      "description": "An IP address that collected domains or subdomains resolve to.",
+      "is_display_kind": true,
+      "icon": "network-wired",
+      "color": "#2980b9",
+      "info": {
+        "overview": {
+          "title": "Overview",
+          "position": 1,
+          "markdown": {
+            "content": "An IP address on the target's infrastructure. OS_HostsService edges record the services identified on it, making this node the joining point between DNS collection and exposure analysis."
+          }
+        }
+      }
+    },
+    {
+      "name": "OS_Certificate",
+      "display_name": "OSINT Certificate",
+      "description": "A TLS certificate seen in certificate transparency logs, linked to its SAN entries.",
+      "is_display_kind": true,
+      "icon": "certificate",
+      "color": "#2e7d32",
+      "info": {
+        "overview": {
+          "title": "Overview",
+          "position": 1,
+          "markdown": {
+            "content": "A TLS certificate from certificate transparency logs. Its SAN entries disclose hostnames the owner never advertised, so OS_IssuedCertFor edges are one of the quietest subdomain discovery channels."
+          }
+        }
+      }
+    },
+    {
+      "name": "OS_Breach",
+      "display_name": "OSINT Breach",
+      "description": "A confirmed data breach in which collected email addresses appear. Breach data is confirm-only: no credentials are stored.",
+      "is_display_kind": true,
+      "icon": "unlock",
+      "color": "#d33115",
+      "info": {
+        "overview": {
+          "title": "Overview",
+          "position": 1,
+          "markdown": {
+            "content": "A confirmed data breach. OS_BreachedIn edges land here from email addresses confirmed present in the corpus; the record keeps the breach name and date only, never credentials, and no login is ever attempted with exposed data."
+          }
+        }
+      }
+    },
+    {
+      "name": "OS_LeakedFile",
+      "display_name": "OSINT Leaked File",
+      "description": "A file from a leaked corpus indexed in the local workspace.",
+      "is_display_kind": true,
+      "icon": "file",
+      "color": "#8d6e63",
+      "info": {
+        "overview": {
+          "title": "Overview",
+          "position": 1,
+          "markdown": {
+            "content": "A file from a leaked corpus indexed in the workspace. OS_CrossReference edges from the file to entities it corroborates are how leak indexing feeds the graph; parsing happens offline and content paths are never executed."
+          }
+        }
+      }
+    },
+    {
+      "name": "OS_CryptoWallet",
+      "display_name": "OSINT Crypto Wallet",
+      "description": "An on-chain wallet address attributed to the target from public chain data.",
+      "is_display_kind": true,
+      "icon": "wallet",
+      "color": "#f57c00",
+      "info": {
+        "overview": {
+          "title": "Overview",
+          "position": 1,
+          "markdown": {
+            "content": "An on-chain wallet address from public chain data. OS_ControlsWallet edges carry only attribution-quality attribution; weaker clustering heuristics stay artifacts and never reach the graph."
+          }
+        }
+      }
+    },
+    {
+      "name": "OS_Location",
+      "display_name": "OSINT Location",
+      "description": "A physical location linked to a person, account, or organization by geoint collection.",
+      "is_display_kind": true,
+      "icon": "map-marker-alt",
+      "color": "#6d4c41",
+      "info": {
+        "overview": {
+          "title": "Overview",
+          "position": 1,
+          "markdown": {
+            "content": "A physical place linked by geoint collection: an address from a filing, a geotagged post, or EXIF data. OS_LocatedAt edges ground identities in the real world and support physical-layer engagement planning."
+          }
+        }
+      }
+    }
+  ],
+  "relationship_kinds": [
+    {
+      "name": "OS_HasAccount",
+      "description": "A person or username controls an account on a platform, from verified username collection.",
+      "is_traversable": true,
+      "info": {
+        "overview": {
+          "title": "Overview",
+          "position": 1,
+          "markdown": {
+            "content": "The source person or username controls the target platform account, established by the verification pass rather than raw enumeration. Where the workspace ties an OS_Person to an AD user, Entra account, or GitHub org already in BloodHound, this same edge kind bridges into that existing node, so paths from public personas into the corporate identity plane become traversable."
+          }
+        }
+      }
+    },
+    {
+      "name": "OS_RegistersEmail",
+      "description": "The account was registered with the target email address, from registration checks that never log in.",
+      "is_traversable": true,
+      "info": {
+        "overview": {
+          "title": "Overview",
+          "position": 1,
+          "markdown": {
+            "content": "The account was registered with the target email address, confirmed by registration checks that verify existence without ever logging in. This edge turns a bare email into an account attribution, and chained with OS_BreachedIn it is the shortest road from an exposed address to a live account."
+          }
+        }
+      }
+    },
+    {
+      "name": "OS_BreachedIn",
+      "description": "The email address appears in the breach corpus. Confirm-only: breach name and date, never credentials.",
+      "is_traversable": true,
+      "info": {
+        "overview": {
+          "title": "Overview",
+          "position": 1,
+          "markdown": {
+            "content": "The email address was confirmed present in the breach named by the target node. The edge records the breach name and date only: no working credentials are stored, and no login is attempted. Any OS_BreachedIn edge on a corporate email is Tier Zero material and feeds the saved query Path from Breach Exposure to Organization."
+          }
+        }
+      }
+    },
+    {
+      "name": "OS_OwnsDomain",
+      "description": "The organization or person owns the domain, from RDAP, filings, or the domain's own footprint.",
+      "is_traversable": true,
+      "info": {
+        "overview": {
+          "title": "Overview",
+          "position": 1,
+          "markdown": {
+            "content": "Attribution of a domain to its owner, from RDAP records, corporate filings, or the domain's own footprint. This edge is the root of the Infrastructure Owned by the Organization query: everything reachable from it through OS_ResolvesTo and OS_HostsService belongs to the target."
+          }
+        }
+      }
+    },
+    {
+      "name": "OS_ResolvesTo",
+      "description": "The domain or subdomain resolves to the IP address, from passive DNS.",
+      "is_traversable": true,
+      "info": {
+        "overview": {
+          "title": "Overview",
+          "position": 1,
+          "markdown": {
+            "content": "A DNS resolution observed passively, never by probing the target. These edges build the name-to-address half of the infrastructure graph and expose shared hosting where one IP serves several owned names."
+          }
+        }
+      }
+    },
+    {
+      "name": "OS_IssuedCertFor",
+      "description": "The certificate covers the domain or subdomain in its SAN entries, from certificate transparency logs.",
+      "is_traversable": true,
+      "info": {
+        "overview": {
+          "title": "Overview",
+          "position": 1,
+          "markdown": {
+            "content": "The certificate's SAN entries include the target name, observed in certificate transparency logs. Because certificates are logged before deployment, this edge surfaces infrastructure that does not resolve publicly yet."
+          }
+        }
+      }
+    },
+    {
+      "name": "OS_HostsService",
+      "description": "The IP address hosts an identified service on the target.",
+      "is_traversable": true,
+      "info": {
+        "overview": {
+          "title": "Overview",
+          "position": 1,
+          "markdown": {
+            "content": "An identified service runs on the target IP address. Passive sources contribute banners and fingerprints; anything obtained by touching the target carries a passive level 3 finding and is flagged in the report."
+          }
+        }
+      }
+    },
+    {
+      "name": "OS_UsesEmailPattern",
+      "description": "The organization uses the naming pattern that produced the email addresses.",
+      "is_traversable": true,
+      "info": {
+        "overview": {
+          "title": "Overview",
+          "position": 1,
+          "markdown": {
+            "content": "The organization's addresses follow the pattern recorded on this edge, harvested from public email data. The pattern predicts addresses that were never observed, which makes it a generator for candidate collection and a way to explain why an address belongs to the org."
+          }
+        }
+      }
+    },
+    {
+      "name": "OS_WorksAt",
+      "description": "The person works at the organization, from business or social collection.",
+      "is_traversable": true,
+      "info": {
+        "overview": {
+          "title": "Overview",
+          "position": 1,
+          "markdown": {
+            "content": "An employment relationship between a person and an organization, from business registries, filings, or social collection. This edge turns a list of employees into identity pivots once any one of them has a breached or registered address."
+          }
+        }
+      }
+    },
+    {
+      "name": "OS_LocatedAt",
+      "description": "The person or account is linked to the location.",
+      "is_traversable": true,
+      "info": {
+        "overview": {
+          "title": "Overview",
+          "position": 1,
+          "markdown": {
+            "content": "A person, account, or organization is linked to a physical location by geoint collection. The link strength follows the workspace confidence, and weak links stay artifacts until the verification pass promotes them."
+          }
+        }
+      }
+    },
+    {
+      "name": "OS_ControlsWallet",
+      "description": "The person controls the on-chain wallet, from attribution-quality public data.",
+      "is_traversable": true,
+      "info": {
+        "overview": {
+          "title": "Overview",
+          "position": 1,
+          "markdown": {
+            "content": "The person controls the on-chain wallet, established only from attribution-quality public data. Wallet clustering heuristics that fall short of attribution stay artifacts and never become this edge."
+          }
+        }
+      }
+    },
+    {
+      "name": "OS_CrossReference",
+      "description": "Two entities corroborate each other across independent sources, from leak indexing or graph merges.",
+      "is_traversable": true,
+      "info": {
+        "overview": {
+          "title": "Overview",
+          "position": 1,
+          "markdown": {
+            "content": "Two entities corroborate each other across independent sources: the same identity in a leak and on a platform, the same org in two registries. The edge carries the evidence text for the corroboration, and these edges are how the Cross-Referenced Identity Leads query surfaces its strongest leads."
+          }
+        }
+      }
+    }
+  ]
+}

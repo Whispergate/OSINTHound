@@ -1,0 +1,52 @@
+# OSINTHound deployment. Validate without running:
+#   docker compose -f docker/compose.yaml config
+
+services:
+  osinthound:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    image: osinthound:latest
+    volumes:
+      # the host config + workspaces dir; on WSL set OSINTHOUND_HOME to the
+      # Windows profile path (/mnt/c/Users/<you>/.osinthound) if that is
+      # where your host CLI keeps its state, or data lands in a second home
+      - ${OSINTHOUND_HOME:-~/.osinthound}:/home/osint/.osinthound
+    environment:
+      - OSINTHOUND_HOME=/home/osint/.osinthound
+      # the host config may name a host-side workspace_root; inside the
+      # container workspaces live under the mounted home
+      - OSINTHOUND_WORKSPACE_ROOT=/home/osint/.osinthound/workspaces
+      # keys can arrive by env instead of the cfg file (env beats file)
+      - OSINTHOUND_VIRUSTOTAL_API_KEY=${OSINTHOUND_VIRUSTOTAL_API_KEY:-}
+      - OSINTHOUND_DEHASHED_API_KEY=${OSINTHOUND_DEHASHED_API_KEY:-}
+      - OSINTHOUND_SHODAN_API_KEY=${OSINTHOUND_SHODAN_API_KEY:-}
+      - OSINTHOUND_CENSYS_API_ID=${OSINTHOUND_CENSYS_API_ID:-}
+      - OSINTHOUND_CENSYS_API_SECRET=${OSINTHOUND_CENSYS_API_SECRET:-}
+    entrypoint: ["osinthound"]
+
+  # Leak analysis in total isolation: no network, ever (Lee Ch1).
+  osinthound-offline:
+    image: osinthound:latest
+    network_mode: none
+    profiles: ["offline"]
+    volumes:
+      - ~/.osinthound:/home/osint/.osinthound
+      - ${LEAK_CORPUS_DIR:-./corpus}:/corpus:ro
+    entrypoint: ["osinthound"]
+
+  # Optional heavyweight companions, started only when the profile is active.
+  aleph:
+    image: alephdata/aleph
+    profiles: ["aleph"]
+    volumes:
+      - alephdata:/aleph/data
+
+  spiderfoot:
+    image: smicallef/spiderfoot
+    profiles: ["tools"]
+    ports:
+      - "127.0.0.1:5001:5001"
+
+volumes:
+  alephdata:

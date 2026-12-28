@@ -1,0 +1,17 @@
+{
+  "pz_rules": [
+    {
+      "key": "OS_breached_corporate_emails",
+      "name": "OSINTHound: breached corporate emails",
+      "description": "Puts every collected email address with a confirmed breach into Tier Zero: a breached address is a confirmed credential-exposure foothold and the shortest path from public OSINT data into the corporate identity plane.",
+      "enabled": true,
+      "allow_disable": true,
+      "seeds": [
+        {
+          "type": 2,
+          "value": "MATCH (n:OS_Email)-[:OS_BreachedIn]->(:OS_Breach) RETURN n"
+        }
+      ]
+    }
+  ]
+}

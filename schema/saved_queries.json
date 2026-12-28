@@ -1,0 +1,144 @@
+{
+  "queries": [
+    {
+      "query_key": "OS_01_all-osint-entities",
+      "name": "All OSINT Entities",
+      "query": "// Every OSINTHound entity in the graph, drawn on the Explore canvas. This is\n// the overview of the public-facing collection: identities, infrastructure,\n// and exposures in one picture. Returns the nodes themselves (not a count\n// table) so the canvas can draw them; click a node for its properties.\n//\n// OPTIONAL MATCH keeps a zero-row result from erroring out (this BloodHound\n// Cypher engine returns \"resource not found\" for empty result sets).\nOPTIONAL MATCH (n)\nWHERE any(k IN labels(n) WHERE k STARTS WITH \"OS_\")\nRETURN n\nORDER BY n.name\nLIMIT 100",
+      "description": "Every OSINTHound entity in the graph, drawn on the Explore canvas. This is the overview of the public-facing collection: identities, infrastructure, and exposures in one picture. Returns the nodes themselves (not a count table) so the canvas can draw them; click a node for its properties.  OPTIONAL MATCH keeps a zero-row result from erroring out (this BloodHound Cypher engine returns \"resource not found\" for empty result sets).",
+      "category": "OSINT Attack Paths"
+    },
+    {
+      "query_key": "OS_02_breached-corporate-emails",
+      "name": "Breached Corporate Emails",
+      "query": "// Collected email addresses with a confirmed breach, and the breach each one\n// appeared in. Breach data is confirm-only: the edge records the breach name\n// and date, never credentials, and no login is ever attempted. Every path\n// here is a confirmed credential-exposure foothold, and these addresses are\n// the seeds of the Tier Zero rule that ships with the schema.\n//\n// OPTIONAL MATCH keeps a zero-row result from erroring out (this BloodHound\n// Cypher engine returns \"resource not found\" for empty result sets); the path\n// shape is what the Explore canvas draws, shortest first.\nOPTIONAL MATCH p = (e:OS_Email)-[r:OS_BreachedIn]->(b:OS_Breach)\nRETURN p\nORDER BY length(p)\nLIMIT 100",
+      "description": "Collected email addresses with a confirmed breach, and the breach each one appeared in. Breach data is confirm-only: the edge records the breach name and date, never credentials, and no login is ever attempted. Every path here is a confirmed credential-exposure foothold, and these addresses are the seeds of the Tier Zero rule that ships with the schema.  OPTIONAL MATCH keeps a zero-row result from erroring out (this BloodHound Cypher engine returns \"resource not found\" for empty result sets); the path shape is what the Explore canvas draws, shortest first.",
+      "category": "OSINT Attack Paths"
+    },
+    {
+      "query_key": "OS_03_accounts-owned-by-collected-personas",
+      "name": "Accounts Owned by Collected Personas",
+      "query": "// Platform accounts owned by collected personas, over the verified\n// OS_HasAccount edges. Unverified enumeration rows never become edges, so\n// every path here survived the multi-signal verification pass. Where a\n// persona was tied to an AD user, Entra account, or GitHub org already in\n// BloodHound, the OS_HasAccount bridge lands on that node instead, and the\n// path continues into the corporate graph from here.\n//\n// OPTIONAL MATCH keeps a zero-row result from erroring out (this BloodHound\n// Cypher engine returns \"resource not found\" for empty result sets); the path\n// shape is what the Explore canvas draws, shortest first.\nOPTIONAL MATCH p = (per:OS_Person)-[:OS_HasAccount]->(acct:OS_Account)\nRETURN p\nORDER BY length(p)\nLIMIT 100",
+      "description": "Platform accounts owned by collected personas, over the verified OS_HasAccount edges. Unverified enumeration rows never become edges, so every path here survived the multi-signal verification pass. Where a persona was tied to an AD user, Entra account, or GitHub org already in BloodHound, the OS_HasAccount bridge lands on that node instead, and the path continues into the corporate graph from here.  OPTIONAL MATCH keeps a zero-row result from erroring out (this BloodHound Cypher engine returns \"resource not found\" for empty result sets); the path shape is what the Explore canvas draws, shortest first.",
+      "category": "OSINT Attack Paths"
+    },
+    {
+      "query_key": "OS_04_infrastructure-owned-by-the-organization",
+      "name": "Infrastructure Owned by the Organization",
+      "query": "// Infrastructure attributable to the organization: domains it owns, the\n// subdomains beneath them, the addresses everything resolves to, and the\n// services identified on those addresses. OS_OwnsDomain is the attribution\n// root, so every path here belongs to the target by documented ownership\n// rather than by proximity.\n//\n// OPTIONAL MATCH keeps a zero-row result from erroring out (this BloodHound\n// Cypher engine returns \"resource not found\" for empty result sets); the path\n// shape is what the Explore canvas draws, shortest first.\nOPTIONAL MATCH p = (org:OS_Org)-[:OS_OwnsDomain|OS_ResolvesTo|OS_IssuedCertFor|OS_HostsService*1..5]->(infra)\nWHERE any(k IN labels(infra) WHERE k IN [\"OS_Domain\", \"OS_Subdomain\", \"OS_IPAddress\"])\nRETURN p\nORDER BY length(p)\nLIMIT 100",
+      "description": "Infrastructure attributable to the organization: domains it owns, the subdomains beneath them, the addresses everything resolves to, and the services identified on those addresses. OS_OwnsDomain is the attribution root, so every path here belongs to the target by documented ownership rather than by proximity.  OPTIONAL MATCH keeps a zero-row result from erroring out (this BloodHound Cypher engine returns \"resource not found\" for empty result sets); the path shape is what the Explore canvas draws, shortest first.",
+      "category": "OSINT Attack Paths"
+    },
+    {
+      "query_key": "OS_05_cross-referenced-identity-leads",
+      "name": "Cross-Referenced Identity Leads",
+      "query": "// Entities that corroborate each other across independent sources, over the\n// OS_CrossReference edges produced by leak indexing and graph merges. Each\n// edge carries the evidence text for the corroboration, so a short path here\n// is a strong identity lead: the same person, org, or asset confirmed twice\n// from different directions.\n//\n// OPTIONAL MATCH keeps a zero-row result from erroring out (this BloodHound\n// Cypher engine returns \"resource not found\" for empty result sets); the path\n// shape is what the Explore canvas draws, shortest first.\nOPTIONAL MATCH p = (a)-[r:OS_CrossReference]-(b)\nRETURN p\nORDER BY length(p)\nLIMIT 100",
+      "description": "Entities that corroborate each other across independent sources, over the OS_CrossReference edges produced by leak indexing and graph merges. Each edge carries the evidence text for the corroboration, so a short path here is a strong identity lead: the same person, org, or asset confirmed twice from different directions.  OPTIONAL MATCH keeps a zero-row result from erroring out (this BloodHound Cypher engine returns \"resource not found\" for empty result sets); the path shape is what the Explore canvas draws, shortest first.",
+      "category": "OSINT Attack Paths"
+    },
+    {
+      "query_key": "OS_06_path-from-breach-exposure-to-organization",
+      "name": "Path from Breach Exposure to Organization",
+      "query": "// The exposure walk: from a breached email address, how far is it to the\n// organization through collected identity links? Traversal is undirected on\n// purpose, because registration and ownership edges point either way\n// (an account registers an email; a person has an account), and an attacker\n// walks them in both directions. Every path here is a candidate\n// \"public data to corporate foothold\" story for the report; check the edge\n// evidence before telling one.\n//\n// OPTIONAL MATCH keeps a zero-row result from erroring out (this BloodHound\n// Cypher engine returns \"resource not found\" for empty result sets); the path\n// shape is what the Explore canvas draws, shortest first.\nOPTIONAL MATCH p = (e:OS_Email)-[:OS_BreachedIn|OS_RegistersEmail|OS_HasAccount|OS_WorksAt|OS_UsesEmailPattern*1..6]-(org:OS_Org)\nRETURN p\nORDER BY length(p)\nLIMIT 100",
+      "description": "The exposure walk: from a breached email address, how far is it to the organization through collected identity links? Traversal is undirected on purpose, because registration and ownership edges point either way (an account registers an email; a person has an account), and an attacker walks them in both directions. Every path here is a candidate \"public data to corporate foothold\" story for the report; check the edge evidence before telling one.  OPTIONAL MATCH keeps a zero-row result from erroring out (this BloodHound Cypher engine returns \"resource not found\" for empty result sets); the path shape is what the Explore canvas draws, shortest first.",
+      "category": "OSINT Attack Paths"
+    },
+    {
+      "query_key": "OS_07_unverified-accounts-awaiting-review",
+      "name": "Unverified Accounts Awaiting Review",
+      "query": "// Enumeration candidates that never got a verification pass: accounts with\n// verified = false. Single-signal status checks produce these by default, and\n// they stay here until the analyst promotes them (osinthound graph promote)\n// or rules them out. Acting on an unverified account is acting on a guess,\n// so this queue is the review worklist.\nOPTIONAL MATCH p = (u:OS_Username)-[r:OS_HasAccount]->(a:OS_Account)\nWHERE coalesce(a.verified, false) = false\nRETURN p\nORDER BY length(p)\nLIMIT 100",
+      "description": "Enumeration candidates that never got a verification pass: accounts with verified = false. Single-signal status checks produce these by default, and they stay here until the analyst promotes them (osinthound graph promote) or rules them out. Acting on an unverified account is acting on a guess, so this queue is the review worklist.",
+      "category": "OSINT Attack Paths"
+    },
+    {
+      "query_key": "OS_08_handle-footprint-across-platforms",
+      "name": "Handle Footprint Across Platforms",
+      "query": "// The handle footprint: every platform where the collected username showed\n// up, with the username node at the center. A wide footprint is a strong\n// same-person signal on its own, and each spoke is a lead worth verifying\n// with the account's own content.\nOPTIONAL MATCH p = (u:OS_Username)-[r:OS_HasAccount]->(a:OS_Account)\nRETURN p\nORDER BY length(p)\nLIMIT 250",
+      "description": "The handle footprint: every platform where the collected username showed up, with the username node at the center. A wide footprint is a strong same-person signal on its own, and each spoke is a lead worth verifying with the account's own content.",
+      "category": "OSINT Attack Paths"
+    },
+    {
+      "query_key": "OS_09_domain-to-address-resolution",
+      "name": "Domain to Address Resolution",
+      "query": "// DNS reality check: which domains and subdomains resolved to which\n// addresses during collection. Resolutions age, so each edge carries the\n// retrieval timestamp in its evidence; stale resolutions are recon context,\n// not live infrastructure.\nOPTIONAL MATCH p = (d)-[r:OS_ResolvesTo]->(ip:OS_IPAddress)\nWHERE d:OS_Domain OR d:OS_Subdomain\nRETURN p\nORDER BY length(p)\nLIMIT 250",
+      "description": "DNS reality check: which domains and subdomains resolved to which addresses during collection. Resolutions age, so each edge carries the retrieval timestamp in its evidence; stale resolutions are recon context, not live infrastructure.",
+      "category": "OSINT Attack Paths"
+    },
+    {
+      "query_key": "OS_10_certificates-and-the-domains-they-cover",
+      "name": "Certificates and the Domains They Cover",
+      "query": "// Certificates observed for collected domains, with the identities the\n// certificates cover. Certificate transparency records outlive servers: a\n// cert for a subdomain nobody remembers often names infrastructure the\n// organization forgot it owns.\nOPTIONAL MATCH p = (c:OS_Certificate)-[r:OS_IssuedCertFor]->(d)\nWHERE d:OS_Domain OR d:OS_Subdomain\nRETURN p\nORDER BY length(p)\nLIMIT 250",
+      "description": "Certificates observed for collected domains, with the identities the certificates cover. Certificate transparency records outlive servers: a cert for a subdomain nobody remembers often names infrastructure the organization forgot it owns.",
+      "category": "OSINT Attack Paths"
+    },
+    {
+      "query_key": "OS_11_organizational-contact-surface",
+      "name": "Organizational Contact Surface",
+      "query": "// The organization's contact surface as the public internet sees it: emails\n// registered to collected accounts, contact points tied to the org, and any\n// phone numbers collection picked up. Corporate contact patterns (first.last,\n// f.last) turn one confirmed address into a guess for hundreds more.\nOPTIONAL MATCH p = (a)-[r]->(b)\nWHERE (a:OS_Account AND b:OS_Email AND type(r) = \"OS_RegistersEmail\")\n   OR (a:OS_Org AND b:OS_Email AND type(r) = \"OS_UsesEmailPattern\")\n   OR (a:OS_Org AND b:OS_Phone)\nRETURN p\nORDER BY length(p)\nLIMIT 250",
+      "description": "The organization's contact surface as the public internet sees it: emails registered to collected accounts, contact points tied to the org, and any phone numbers collection picked up. Corporate contact patterns (first.last, f.last) turn one confirmed address into a guess for hundreds more.",
+      "category": "OSINT Attack Paths"
+    },
+    {
+      "query_key": "OS_12_org-membership-from-public-data",
+      "name": "Org Membership from Public Data",
+      "query": "// Who the collected data says works where. OSINTHound only emits OS_WorksAt\n// with evidence behind it (a profile field, an org page, a filing), so every\n// path here is a public source the analyst can re-check. Employer links are\n// the bridge between a personal footprint and a corporate one.\nOPTIONAL MATCH p = (p2:OS_Person)-[r:OS_WorksAt]->(o:OS_Org)\nRETURN p\nORDER BY length(p)\nLIMIT 100",
+      "description": "Who the collected data says works where. OSINTHound only emits OS_WorksAt with evidence behind it (a profile field, an org page, a filing), so every path here is a public source the analyst can re-check. Employer links are the bridge between a personal footprint and a corporate one.",
+      "category": "OSINT Attack Paths"
+    },
+    {
+      "query_key": "OS_13_location-leads-for-collected-personas",
+      "name": "Location Leads for Collected Personas",
+      "query": "// Physical-world leads: collected personas and accounts tied to locations.\n// These edges are among the most sensitive in the graph, so collection only\n// emits them from public sources with a date on the evidence, and reports\n// built with --redact strip the names off them.\nOPTIONAL MATCH p = (n)-[r:OS_LocatedAt]->(l:OS_Location)\nRETURN p\nORDER BY length(p)\nLIMIT 100",
+      "description": "Physical-world leads: collected personas and accounts tied to locations. These edges are among the most sensitive in the graph, so collection only emits them from public sources with a date on the evidence, and reports built with --redact strip the names off them.",
+      "category": "OSINT Attack Paths"
+    },
+    {
+      "query_key": "OS_14_crypto-wallets-linked-to-personas",
+      "name": "Crypto Wallets Linked to Personas",
+      "query": "// On-chain exposure: crypto wallets attributed to collected personas through\n// public sources. Attribution here is only as good as its evidence, so check\n// the edge before you build a narrative on it; a wallet link with weak\n// evidence is a hypothesis, not a finding.\nOPTIONAL MATCH p = (n)-[r:OS_ControlsWallet]->(w:OS_CryptoWallet)\nRETURN p\nORDER BY length(p)\nLIMIT 100",
+      "description": "On-chain exposure: crypto wallets attributed to collected personas through public sources. Attribution here is only as good as its evidence, so check the edge before you build a narrative on it; a wallet link with weak evidence is a hypothesis, not a finding.",
+      "category": "OSINT Attack Paths"
+    },
+    {
+      "query_key": "OS_15_high-confidence-findings-only",
+      "name": "High Confidence Findings Only",
+      "query": "// The findings that would survive scrutiny today: every edge the graph holds\n// at high confidence, which means verified entities or multi-source\n// corroboration. When the report is due, this query is the part you can\n// defend line by line.\nOPTIONAL MATCH p = (a)-[r]->(b)\nWHERE r.confidence = \"high\"\nRETURN p\nORDER BY length(p)\nLIMIT 250",
+      "description": "The findings that would survive scrutiny today: every edge the graph holds at high confidence, which means verified entities or multi-source corroboration. When the report is due, this query is the part you can defend line by line.",
+      "category": "OSINT Attack Paths"
+    },
+    {
+      "query_key": "OS_16_low-confidence-findings-to-chase",
+      "name": "Low Confidence Findings to Chase",
+      "query": "// The open questions: low-confidence edges that still need a second source\n// or a verification pass. Work this list and the high-confidence query grows\n// on its own; these are the leads between you and a complete picture.\nOPTIONAL MATCH p = (a)-[r]->(b)\nWHERE r.confidence = \"low\"\nRETURN p\nORDER BY length(p)\nLIMIT 250",
+      "description": "The open questions: low-confidence edges that still need a second source or a verification pass. Work this list and the high-confidence query grows on its own; these are the leads between you and a complete picture.",
+      "category": "OSINT Attack Paths"
+    },
+    {
+      "query_key": "OS_17_leaked-files-mentioning-collected-entities",
+      "name": "Leaked Files Mentioning Collected Entities",
+      "query": "// Leaked files and datasets that name collected entities through the\n// OS_CrossReference edges the leak indexer emits. Each hit says: this dump\n// was checked because the workspace already contained an entity from it, so\n// read the surrounding records before treating the connection as new.\nOPTIONAL MATCH p = (f:OS_LeakedFile)-[r:OS_CrossReference]->(n)\nRETURN p\nORDER BY length(p)\nLIMIT 250",
+      "description": "Leaked files and datasets that name collected entities through the OS_CrossReference edges the leak indexer emits. Each hit says: this dump was checked because the workspace already contained an entity from it, so read the surrounding records before treating the connection as new.",
+      "category": "OSINT Attack Paths"
+    },
+    {
+      "query_key": "OS_18_phone-and-contact-intelligence",
+      "name": "Phone and Contact Intelligence",
+      "query": "// Phones and other direct contact intelligence: numbers collected on\n// personas or accounts. Carrier and registration checks against these are\n// active probes, so they stay behind --active in the CLI and never run from\n// the MCP server.\nOPTIONAL MATCH p = (n)-[r]->(ph:OS_Phone)\nRETURN p\nORDER BY length(p)\nLIMIT 100",
+      "description": "Phones and other direct contact intelligence: numbers collected on personas or accounts. Carrier and registration checks against these are active probes, so they stay behind --active in the CLI and never run from the MCP server.",
+      "category": "OSINT Attack Paths"
+    },
+    {
+      "query_key": "OS_19_persona-overview-one-person-everything-found",
+      "name": "Persona Overview: One Person, Everything Found",
+      "query": "// One person, everything the workspace found: the persona node with every\n// account, employer, location, wallet, and contact attached to it. This is\n// the profile view a stakeholder actually wants, and the shape that a\n// requires_confirmation merge promotes when identity candidates are approved.\nOPTIONAL MATCH p = (person:OS_Person)-[r]-(n)\nRETURN p\nORDER BY length(p)\nLIMIT 250",
+      "description": "One person, everything the workspace found: the persona node with every account, employer, location, wallet, and contact attached to it. This is the profile view a stakeholder actually wants, and the shape that a requires_confirmation merge promotes when identity candidates are approved.",
+      "category": "OSINT Attack Paths"
+    },
+    {
+      "query_key": "OS_20_recently-collected-artifacts",
+      "name": "Recently Collected Artifacts",
+      "query": "// What collection touched lately: entities whose edges carry the most recent\n// evidence timestamps. Useful right after a new run against a large target,\n// and useful again when you come back to a cold case and need to remember\n// where you left off.\nOPTIONAL MATCH p = (a)-[r]->(b)\nWHERE r.evidence IS NOT NULL\nRETURN p\nORDER BY r.evidence DESC\nLIMIT 100",
+      "description": "What collection touched lately: entities whose edges carry the most recent evidence timestamps. Useful right after a new run against a large target, and useful again when you come back to a cold case and need to remember where you left off.",
+      "category": "OSINT Attack Paths"
+    }
+  ]
+}

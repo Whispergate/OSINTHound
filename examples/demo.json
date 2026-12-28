@@ -1,0 +1,1114 @@
+{
+  "graph": {
+    "nodes": [
+      {
+        "id": "OS_Account:chess:dreyes",
+        "kinds": [
+          "OS_Account"
+        ],
+        "properties": {
+          "name": "dreyes on chess",
+          "confidence": "low",
+          "likelihood": "roughly-even",
+          "platform": "chess",
+          "url": "https://chess.com/member/dreyes",
+          "verified": false
+        }
+      },
+      {
+        "id": "OS_Account:github:dreyes",
+        "kinds": [
+          "OS_Account"
+        ],
+        "properties": {
+          "name": "dreyes on github",
+          "confidence": "high",
+          "likelihood": "roughly-even",
+          "platform": "github",
+          "url": "https://github.com/dreyes",
+          "verified": true
+        }
+      },
+      {
+        "id": "OS_Account:gitlab:dreyes",
+        "kinds": [
+          "OS_Account"
+        ],
+        "properties": {
+          "name": "dreyes on gitlab",
+          "confidence": "high",
+          "likelihood": "roughly-even",
+          "platform": "gitlab",
+          "url": "https://gitlab.com/dreyes",
+          "verified": true
+        }
+      },
+      {
+        "id": "OS_Account:linkedin:dana-reyes",
+        "kinds": [
+          "OS_Account"
+        ],
+        "properties": {
+          "name": "dana-reyes on linkedin",
+          "confidence": "high",
+          "likelihood": "roughly-even",
+          "platform": "linkedin",
+          "url": "https://linkedin.com/in/dana-reyes",
+          "verified": true
+        }
+      },
+      {
+        "id": "OS_Account:mastodon:@dreyes",
+        "kinds": [
+          "OS_Account"
+        ],
+        "properties": {
+          "name": "@dreyes on mastodon",
+          "confidence": "low",
+          "likelihood": "roughly-even",
+          "platform": "mastodon",
+          "url": "https://mastodon.social/@dreyes",
+          "verified": false
+        }
+      },
+      {
+        "id": "OS_Account:medium:@dreyes",
+        "kinds": [
+          "OS_Account"
+        ],
+        "properties": {
+          "name": "@dreyes on medium",
+          "confidence": "low",
+          "likelihood": "roughly-even",
+          "platform": "medium",
+          "url": "https://medium.com/@dreyes",
+          "verified": false
+        }
+      },
+      {
+        "id": "OS_Account:reddit:dreyes",
+        "kinds": [
+          "OS_Account"
+        ],
+        "properties": {
+          "name": "dreyes on reddit",
+          "confidence": "low",
+          "likelihood": "roughly-even",
+          "platform": "reddit",
+          "url": "https://reddit.com/user/dreyes",
+          "verified": false
+        }
+      },
+      {
+        "id": "OS_Account:strava:dreyes",
+        "kinds": [
+          "OS_Account"
+        ],
+        "properties": {
+          "name": "dreyes on strava",
+          "confidence": "low",
+          "likelihood": "roughly-even",
+          "platform": "strava",
+          "url": "https://strava.com/athletes/dreyes",
+          "verified": false
+        }
+      },
+      {
+        "id": "OS_Account:twitter:sporter",
+        "kinds": [
+          "OS_Account"
+        ],
+        "properties": {
+          "name": "sporter on twitter",
+          "confidence": "low",
+          "likelihood": "roughly-even",
+          "platform": "twitter",
+          "verified": false
+        }
+      },
+      {
+        "id": "OS_Breach:collectionone2021",
+        "kinds": [
+          "OS_Breach"
+        ],
+        "properties": {
+          "name": "CollectionOne2021",
+          "confidence": "high",
+          "likelihood": "roughly-even",
+          "breach_date": "2021-06-14",
+          "data_classes": "email, passwords (hashed)"
+        }
+      },
+      {
+        "id": "OS_Breach:mailingleakleak2024",
+        "kinds": [
+          "OS_Breach"
+        ],
+        "properties": {
+          "name": "MailingListLeak2024",
+          "confidence": "high",
+          "likelihood": "roughly-even"
+        }
+      },
+      {
+        "id": "OS_Breach:mailinglistleak2024",
+        "kinds": [
+          "OS_Breach"
+        ],
+        "properties": {
+          "name": "MailingListLeak2024",
+          "confidence": "high",
+          "likelihood": "roughly-even",
+          "breach_date": "2024-11-30",
+          "data_classes": "email, phones"
+        }
+      },
+      {
+        "id": "OS_Breach:vendorportaldump2023",
+        "kinds": [
+          "OS_Breach"
+        ],
+        "properties": {
+          "name": "VendorPortalDump2023",
+          "confidence": "high",
+          "likelihood": "roughly-even",
+          "breach_date": "2023-02-02",
+          "data_classes": "email, names"
+        }
+      },
+      {
+        "id": "OS_Certificate:le-dv-cert-8842",
+        "kinds": [
+          "OS_Certificate"
+        ],
+        "properties": {
+          "name": "Let's Encrypt DV cert (*.acmerobotics.example)",
+          "confidence": "high",
+          "likelihood": "roughly-even"
+        }
+      },
+      {
+        "id": "OS_CryptoWallet:bc1qexample9x",
+        "kinds": [
+          "OS_CryptoWallet"
+        ],
+        "properties": {
+          "name": "bc1qexample9x...",
+          "confidence": "low",
+          "likelihood": "roughly-even",
+          "chain": "bitcoin"
+        }
+      },
+      {
+        "id": "OS_Domain:acmerobotics.example",
+        "kinds": [
+          "OS_Domain"
+        ],
+        "properties": {
+          "name": "acmerobotics.example",
+          "confidence": "high",
+          "likelihood": "roughly-even"
+        }
+      },
+      {
+        "id": "OS_Email:d.reyes@acmerobotics.example",
+        "kinds": [
+          "OS_Email"
+        ],
+        "properties": {
+          "name": "d.reyes@acmerobotics.example",
+          "confidence": "high",
+          "likelihood": "roughly-even"
+        }
+      },
+      {
+        "id": "OS_Email:s.porter@acmerobotics.example",
+        "kinds": [
+          "OS_Email"
+        ],
+        "properties": {
+          "name": "s.porter@acmerobotics.example",
+          "confidence": "medium",
+          "likelihood": "roughly-even"
+        }
+      },
+      {
+        "id": "OS_IPAddress:192.0.2.10",
+        "kinds": [
+          "OS_IPAddress"
+        ],
+        "properties": {
+          "name": "192.0.2.10",
+          "confidence": "high",
+          "likelihood": "roughly-even"
+        }
+      },
+      {
+        "id": "OS_IPAddress:192.0.2.20",
+        "kinds": [
+          "OS_IPAddress"
+        ],
+        "properties": {
+          "name": "192.0.2.20",
+          "confidence": "high",
+          "likelihood": "roughly-even"
+        }
+      },
+      {
+        "id": "OS_IPAddress:192.0.2.30",
+        "kinds": [
+          "OS_IPAddress"
+        ],
+        "properties": {
+          "name": "192.0.2.30",
+          "confidence": "high",
+          "likelihood": "roughly-even"
+        }
+      },
+      {
+        "id": "OS_IPAddress:192.0.2.40",
+        "kinds": [
+          "OS_IPAddress"
+        ],
+        "properties": {
+          "name": "192.0.2.40",
+          "confidence": "high",
+          "likelihood": "roughly-even"
+        }
+      },
+      {
+        "id": "OS_IPAddress:192.0.2.50",
+        "kinds": [
+          "OS_IPAddress"
+        ],
+        "properties": {
+          "name": "192.0.2.50",
+          "confidence": "high",
+          "likelihood": "roughly-even"
+        }
+      },
+      {
+        "id": "OS_IPAddress:198.51.100.77",
+        "kinds": [
+          "OS_IPAddress"
+        ],
+        "properties": {
+          "name": "198.51.100.77",
+          "confidence": "high",
+          "likelihood": "roughly-even"
+        }
+      },
+      {
+        "id": "OS_LeakedFile:vendorportal-dump-2023.sql",
+        "kinds": [
+          "OS_LeakedFile"
+        ],
+        "properties": {
+          "name": "vendorportal-dump-2023.sql",
+          "confidence": "high",
+          "likelihood": "roughly-even",
+          "format": "sql",
+          "rows": 412033
+        }
+      },
+      {
+        "id": "OS_Location:springfield-us",
+        "kinds": [
+          "OS_Location"
+        ],
+        "properties": {
+          "name": "Springfield, US",
+          "confidence": "medium",
+          "likelihood": "roughly-even"
+        }
+      },
+      {
+        "id": "OS_Org:acme llc",
+        "kinds": [
+          "OS_Org"
+        ],
+        "properties": {
+          "name": "ACME LLC (unrelated?)",
+          "confidence": "low",
+          "likelihood": "roughly-even"
+        }
+      },
+      {
+        "id": "OS_Org:acme robotics",
+        "kinds": [
+          "OS_Org"
+        ],
+        "properties": {
+          "name": "ACME Robotics",
+          "confidence": "high",
+          "likelihood": "roughly-even"
+        }
+      },
+      {
+        "id": "OS_Person:dana reyes",
+        "kinds": [
+          "OS_Person"
+        ],
+        "properties": {
+          "name": "Dana Reyes",
+          "confidence": "high",
+          "likelihood": "roughly-even",
+          "role": "subject of investigation"
+        }
+      },
+      {
+        "id": "OS_Person:sam porter",
+        "kinds": [
+          "OS_Person"
+        ],
+        "properties": {
+          "name": "Sam Porter",
+          "confidence": "medium",
+          "likelihood": "roughly-even"
+        }
+      },
+      {
+        "id": "OS_Phone:+1555010042",
+        "kinds": [
+          "OS_Phone"
+        ],
+        "properties": {
+          "name": "+1 555 010 0042",
+          "confidence": "medium",
+          "likelihood": "roughly-even"
+        }
+      },
+      {
+        "id": "OS_Subdomain:api.acmerobotics.example",
+        "kinds": [
+          "OS_Subdomain"
+        ],
+        "properties": {
+          "name": "api.acmerobotics.example",
+          "confidence": "high",
+          "likelihood": "roughly-even"
+        }
+      },
+      {
+        "id": "OS_Subdomain:git.acmerobotics.example",
+        "kinds": [
+          "OS_Subdomain"
+        ],
+        "properties": {
+          "name": "git.acmerobotics.example",
+          "confidence": "high",
+          "likelihood": "roughly-even"
+        }
+      },
+      {
+        "id": "OS_Subdomain:mail.acmerobotics.example",
+        "kinds": [
+          "OS_Subdomain"
+        ],
+        "properties": {
+          "name": "mail.acmerobotics.example",
+          "confidence": "high",
+          "likelihood": "roughly-even"
+        }
+      },
+      {
+        "id": "OS_Subdomain:old-vpn.acmerobotics.example",
+        "kinds": [
+          "OS_Subdomain"
+        ],
+        "properties": {
+          "name": "old-vpn.acmerobotics.example",
+          "confidence": "high",
+          "likelihood": "roughly-even"
+        }
+      },
+      {
+        "id": "OS_Subdomain:status.acmerobotics.example",
+        "kinds": [
+          "OS_Subdomain"
+        ],
+        "properties": {
+          "name": "status.acmerobotics.example",
+          "confidence": "high",
+          "likelihood": "roughly-even"
+        }
+      },
+      {
+        "id": "OS_Subdomain:vpn.acmerobotics.example",
+        "kinds": [
+          "OS_Subdomain"
+        ],
+        "properties": {
+          "name": "vpn.acmerobotics.example",
+          "confidence": "high",
+          "likelihood": "roughly-even"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "OS_BreachedIn:OS_Email:d.reyes@acmerobotics.example->OS_Breach:collectionone2021",
+        "kind": "OS_BreachedIn",
+        "start": {
+          "match_by": "id",
+          "value": "OS_Email:d.reyes@acmerobotics.example"
+        },
+        "end": {
+          "match_by": "id",
+          "value": "OS_Breach:collectionone2021"
+        },
+        "properties": {
+          "evidence": "HIBP k-anonymity range hit; breach dated 2021-06-14; confirm-only, no credentials stored",
+          "confidence": "high",
+          "likelihood": "almost-certain"
+        }
+      },
+      {
+        "id": "OS_BreachedIn:OS_Email:d.reyes@acmerobotics.example->OS_Breach:mailinglistleak2024",
+        "kind": "OS_BreachedIn",
+        "start": {
+          "match_by": "id",
+          "value": "OS_Email:d.reyes@acmerobotics.example"
+        },
+        "end": {
+          "match_by": "id",
+          "value": "OS_Breach:mailinglistleak2024"
+        },
+        "properties": {
+          "evidence": "HIBP k-anonymity range hit; breach dated 2024-11-30; confirm-only, no credentials stored",
+          "confidence": "high",
+          "likelihood": "almost-certain"
+        }
+      },
+      {
+        "id": "OS_BreachedIn:OS_Email:d.reyes@acmerobotics.example->OS_Breach:vendorportaldump2023",
+        "kind": "OS_BreachedIn",
+        "start": {
+          "match_by": "id",
+          "value": "OS_Email:d.reyes@acmerobotics.example"
+        },
+        "end": {
+          "match_by": "id",
+          "value": "OS_Breach:vendorportaldump2023"
+        },
+        "properties": {
+          "evidence": "HIBP k-anonymity range hit; breach dated 2023-02-02; confirm-only, no credentials stored",
+          "confidence": "high",
+          "likelihood": "almost-certain"
+        }
+      },
+      {
+        "id": "OS_BreachedIn:OS_Email:s.porter@acmerobotics.example->OS_Breach:mailingleakleak2024",
+        "kind": "OS_BreachedIn",
+        "start": {
+          "match_by": "id",
+          "value": "OS_Email:s.porter@acmerobotics.example"
+        },
+        "end": {
+          "match_by": "id",
+          "value": "OS_Breach:mailingleakleak2024"
+        },
+        "properties": {
+          "evidence": "HIBP k-anonymity range hit",
+          "confidence": "medium",
+          "likelihood": "likely"
+        }
+      },
+      {
+        "id": "OS_ControlsWallet:OS_Person:dana reyes->OS_CryptoWallet:bc1qexample9x",
+        "kind": "OS_ControlsWallet",
+        "start": {
+          "match_by": "id",
+          "value": "OS_Person:dana reyes"
+        },
+        "end": {
+          "match_by": "id",
+          "value": "OS_CryptoWallet:bc1qexample9x"
+        },
+        "properties": {
+          "evidence": "wallet address posted from the verified GitHub account in 2022; attribution rests on that single post",
+          "confidence": "low",
+          "likelihood": "unlikely"
+        }
+      },
+      {
+        "id": "OS_CrossReference:OS_Domain:acmerobotics.example->OS_Subdomain:api.acmerobotics.example",
+        "kind": "OS_CrossReference",
+        "start": {
+          "match_by": "id",
+          "value": "OS_Domain:acmerobotics.example"
+        },
+        "end": {
+          "match_by": "id",
+          "value": "OS_Subdomain:api.acmerobotics.example"
+        },
+        "properties": {
+          "evidence": "api.acmerobotics.example is a subdomain of acmerobotics.example",
+          "confidence": "high",
+          "likelihood": "almost-certain"
+        }
+      },
+      {
+        "id": "OS_CrossReference:OS_Domain:acmerobotics.example->OS_Subdomain:git.acmerobotics.example",
+        "kind": "OS_CrossReference",
+        "start": {
+          "match_by": "id",
+          "value": "OS_Domain:acmerobotics.example"
+        },
+        "end": {
+          "match_by": "id",
+          "value": "OS_Subdomain:git.acmerobotics.example"
+        },
+        "properties": {
+          "evidence": "git.acmerobotics.example is a subdomain of acmerobotics.example",
+          "confidence": "high",
+          "likelihood": "almost-certain"
+        }
+      },
+      {
+        "id": "OS_CrossReference:OS_Domain:acmerobotics.example->OS_Subdomain:mail.acmerobotics.example",
+        "kind": "OS_CrossReference",
+        "start": {
+          "match_by": "id",
+          "value": "OS_Domain:acmerobotics.example"
+        },
+        "end": {
+          "match_by": "id",
+          "value": "OS_Subdomain:mail.acmerobotics.example"
+        },
+        "properties": {
+          "evidence": "mail.acmerobotics.example is a subdomain of acmerobotics.example",
+          "confidence": "high",
+          "likelihood": "almost-certain"
+        }
+      },
+      {
+        "id": "OS_CrossReference:OS_Domain:acmerobotics.example->OS_Subdomain:old-vpn.acmerobotics.example",
+        "kind": "OS_CrossReference",
+        "start": {
+          "match_by": "id",
+          "value": "OS_Domain:acmerobotics.example"
+        },
+        "end": {
+          "match_by": "id",
+          "value": "OS_Subdomain:old-vpn.acmerobotics.example"
+        },
+        "properties": {
+          "evidence": "old-vpn.acmerobotics.example is a subdomain of acmerobotics.example",
+          "confidence": "high",
+          "likelihood": "almost-certain"
+        }
+      },
+      {
+        "id": "OS_CrossReference:OS_Domain:acmerobotics.example->OS_Subdomain:status.acmerobotics.example",
+        "kind": "OS_CrossReference",
+        "start": {
+          "match_by": "id",
+          "value": "OS_Domain:acmerobotics.example"
+        },
+        "end": {
+          "match_by": "id",
+          "value": "OS_Subdomain:status.acmerobotics.example"
+        },
+        "properties": {
+          "evidence": "status.acmerobotics.example is a subdomain of acmerobotics.example",
+          "confidence": "high",
+          "likelihood": "almost-certain"
+        }
+      },
+      {
+        "id": "OS_CrossReference:OS_Domain:acmerobotics.example->OS_Subdomain:vpn.acmerobotics.example",
+        "kind": "OS_CrossReference",
+        "start": {
+          "match_by": "id",
+          "value": "OS_Domain:acmerobotics.example"
+        },
+        "end": {
+          "match_by": "id",
+          "value": "OS_Subdomain:vpn.acmerobotics.example"
+        },
+        "properties": {
+          "evidence": "vpn.acmerobotics.example is a subdomain of acmerobotics.example",
+          "confidence": "high",
+          "likelihood": "almost-certain"
+        }
+      },
+      {
+        "id": "OS_CrossReference:OS_LeakedFile:vendorportal-dump-2023.sql->OS_Email:d.reyes@acmerobotics.example",
+        "kind": "OS_CrossReference",
+        "start": {
+          "match_by": "id",
+          "value": "OS_LeakedFile:vendorportal-dump-2023.sql"
+        },
+        "end": {
+          "match_by": "id",
+          "value": "OS_Email:d.reyes@acmerobotics.example"
+        },
+        "properties": {
+          "evidence": "indexed dump contains the address in the users table",
+          "confidence": "high",
+          "likelihood": "almost-certain"
+        }
+      },
+      {
+        "id": "OS_CrossReference:OS_LeakedFile:vendorportal-dump-2023.sql->OS_Email:s.porter@acmerobotics.example",
+        "kind": "OS_CrossReference",
+        "start": {
+          "match_by": "id",
+          "value": "OS_LeakedFile:vendorportal-dump-2023.sql"
+        },
+        "end": {
+          "match_by": "id",
+          "value": "OS_Email:s.porter@acmerobotics.example"
+        },
+        "properties": {
+          "evidence": "indexed dump contains the address in the users table",
+          "confidence": "high",
+          "likelihood": "almost-certain"
+        }
+      },
+      {
+        "id": "OS_CrossReference:OS_Person:dana reyes->OS_Phone:+1555010042",
+        "kind": "OS_CrossReference",
+        "start": {
+          "match_by": "id",
+          "value": "OS_Person:dana reyes"
+        },
+        "end": {
+          "match_by": "id",
+          "value": "OS_Phone:+1555010042"
+        },
+        "properties": {
+          "evidence": "contact number listed on the public org roster PDF",
+          "confidence": "medium",
+          "likelihood": "likely"
+        }
+      },
+      {
+        "id": "OS_HasAccount:OS_Person:dana reyes->OS_Account:chess:dreyes",
+        "kind": "OS_HasAccount",
+        "start": {
+          "match_by": "id",
+          "value": "OS_Person:dana reyes"
+        },
+        "end": {
+          "match_by": "id",
+          "value": "OS_Account:chess:dreyes"
+        },
+        "properties": {
+          "evidence": "HTTP 200 profile page for the handle on chess; single signal, unverified",
+          "confidence": "low",
+          "likelihood": "likely"
+        }
+      },
+      {
+        "id": "OS_HasAccount:OS_Person:dana reyes->OS_Account:github:dreyes",
+        "kind": "OS_HasAccount",
+        "start": {
+          "match_by": "id",
+          "value": "OS_Person:dana reyes"
+        },
+        "end": {
+          "match_by": "id",
+          "value": "OS_Account:github:dreyes"
+        },
+        "properties": {
+          "evidence": "profile at https://github.com/dreyes verified: multi-signal match (handle, avatar hash, bio overlap)",
+          "confidence": "high",
+          "likelihood": "almost-certain"
+        }
+      },
+      {
+        "id": "OS_HasAccount:OS_Person:dana reyes->OS_Account:gitlab:dreyes",
+        "kind": "OS_HasAccount",
+        "start": {
+          "match_by": "id",
+          "value": "OS_Person:dana reyes"
+        },
+        "end": {
+          "match_by": "id",
+          "value": "OS_Account:gitlab:dreyes"
+        },
+        "properties": {
+          "evidence": "profile at https://gitlab.com/dreyes verified: multi-signal match (handle, avatar hash, bio overlap)",
+          "confidence": "high",
+          "likelihood": "almost-certain"
+        }
+      },
+      {
+        "id": "OS_HasAccount:OS_Person:dana reyes->OS_Account:linkedin:dana-reyes",
+        "kind": "OS_HasAccount",
+        "start": {
+          "match_by": "id",
+          "value": "OS_Person:dana reyes"
+        },
+        "end": {
+          "match_by": "id",
+          "value": "OS_Account:linkedin:dana-reyes"
+        },
+        "properties": {
+          "evidence": "profile at https://linkedin.com/in/dana-reyes verified: multi-signal match (handle, avatar hash, bio overlap)",
+          "confidence": "high",
+          "likelihood": "almost-certain"
+        }
+      },
+      {
+        "id": "OS_HasAccount:OS_Person:dana reyes->OS_Account:mastodon:@dreyes",
+        "kind": "OS_HasAccount",
+        "start": {
+          "match_by": "id",
+          "value": "OS_Person:dana reyes"
+        },
+        "end": {
+          "match_by": "id",
+          "value": "OS_Account:mastodon:@dreyes"
+        },
+        "properties": {
+          "evidence": "HTTP 200 profile page for the handle on mastodon; single signal, unverified",
+          "confidence": "low",
+          "likelihood": "likely"
+        }
+      },
+      {
+        "id": "OS_HasAccount:OS_Person:dana reyes->OS_Account:medium:@dreyes",
+        "kind": "OS_HasAccount",
+        "start": {
+          "match_by": "id",
+          "value": "OS_Person:dana reyes"
+        },
+        "end": {
+          "match_by": "id",
+          "value": "OS_Account:medium:@dreyes"
+        },
+        "properties": {
+          "evidence": "HTTP 200 profile page for the handle on medium; single signal, unverified",
+          "confidence": "low",
+          "likelihood": "likely"
+        }
+      },
+      {
+        "id": "OS_HasAccount:OS_Person:dana reyes->OS_Account:reddit:dreyes",
+        "kind": "OS_HasAccount",
+        "start": {
+          "match_by": "id",
+          "value": "OS_Person:dana reyes"
+        },
+        "end": {
+          "match_by": "id",
+          "value": "OS_Account:reddit:dreyes"
+        },
+        "properties": {
+          "evidence": "HTTP 200 profile page for the handle on reddit; single signal, unverified",
+          "confidence": "low",
+          "likelihood": "likely"
+        }
+      },
+      {
+        "id": "OS_HasAccount:OS_Person:dana reyes->OS_Account:strava:dreyes",
+        "kind": "OS_HasAccount",
+        "start": {
+          "match_by": "id",
+          "value": "OS_Person:dana reyes"
+        },
+        "end": {
+          "match_by": "id",
+          "value": "OS_Account:strava:dreyes"
+        },
+        "properties": {
+          "evidence": "HTTP 200 profile page for the handle on strava; single signal, unverified",
+          "confidence": "low",
+          "likelihood": "likely"
+        }
+      },
+      {
+        "id": "OS_HasAccount:OS_Person:sam porter->OS_Account:twitter:sporter",
+        "kind": "OS_HasAccount",
+        "start": {
+          "match_by": "id",
+          "value": "OS_Person:sam porter"
+        },
+        "end": {
+          "match_by": "id",
+          "value": "OS_Account:twitter:sporter"
+        },
+        "properties": {
+          "evidence": "HTTP 200 for the handle on twitter; single signal",
+          "confidence": "low",
+          "likelihood": "likely"
+        }
+      },
+      {
+        "id": "OS_HostsService:OS_IPAddress:198.51.100.77->OS_Subdomain:old-vpn.acmerobotics.example",
+        "kind": "OS_HostsService",
+        "start": {
+          "match_by": "id",
+          "value": "OS_IPAddress:198.51.100.77"
+        },
+        "end": {
+          "match_by": "id",
+          "value": "OS_Subdomain:old-vpn.acmerobotics.example"
+        },
+        "properties": {
+          "evidence": "Shodan banner: end-of-life VPN appliance on 443",
+          "confidence": "medium",
+          "likelihood": "likely"
+        }
+      },
+      {
+        "id": "OS_IssuedCertFor:OS_Certificate:le-dv-cert-8842->OS_Subdomain:api.acmerobotics.example",
+        "kind": "OS_IssuedCertFor",
+        "start": {
+          "match_by": "id",
+          "value": "OS_Certificate:le-dv-cert-8842"
+        },
+        "end": {
+          "match_by": "id",
+          "value": "OS_Subdomain:api.acmerobotics.example"
+        },
+        "properties": {
+          "evidence": "crt.sh SAN entry observed 2026-12-27",
+          "confidence": "high",
+          "likelihood": "almost-certain"
+        }
+      },
+      {
+        "id": "OS_IssuedCertFor:OS_Certificate:le-dv-cert-8842->OS_Subdomain:vpn.acmerobotics.example",
+        "kind": "OS_IssuedCertFor",
+        "start": {
+          "match_by": "id",
+          "value": "OS_Certificate:le-dv-cert-8842"
+        },
+        "end": {
+          "match_by": "id",
+          "value": "OS_Subdomain:vpn.acmerobotics.example"
+        },
+        "properties": {
+          "evidence": "crt.sh SAN entry observed 2026-12-27",
+          "confidence": "high",
+          "likelihood": "almost-certain"
+        }
+      },
+      {
+        "id": "OS_LocatedAt:OS_Person:dana reyes->OS_Location:springfield-us",
+        "kind": "OS_LocatedAt",
+        "start": {
+          "match_by": "id",
+          "value": "OS_Person:dana reyes"
+        },
+        "end": {
+          "match_by": "id",
+          "value": "OS_Location:springfield-us"
+        },
+        "properties": {
+          "evidence": "Strava activity heatmap pins the home corridor; retrieved 2026-12-27 from public activities",
+          "confidence": "medium",
+          "likelihood": "likely"
+        }
+      },
+      {
+        "id": "OS_OwnsDomain:OS_Org:acme robotics->OS_Domain:acmerobotics.example",
+        "kind": "OS_OwnsDomain",
+        "start": {
+          "match_by": "id",
+          "value": "OS_Org:acme robotics"
+        },
+        "end": {
+          "match_by": "id",
+          "value": "OS_Domain:acmerobotics.example"
+        },
+        "properties": {
+          "evidence": "RDAP registrant organization ACME Robotics",
+          "confidence": "high",
+          "likelihood": "almost-certain"
+        }
+      },
+      {
+        "id": "OS_RegistersEmail:OS_Account:github:dreyes->OS_Email:d.reyes@acmerobotics.example",
+        "kind": "OS_RegistersEmail",
+        "start": {
+          "match_by": "id",
+          "value": "OS_Account:github:dreyes"
+        },
+        "end": {
+          "match_by": "id",
+          "value": "OS_Email:d.reyes@acmerobotics.example"
+        },
+        "properties": {
+          "evidence": "profile commits carry d.reyes@acmerobotics.example",
+          "confidence": "high",
+          "likelihood": "almost-certain"
+        }
+      },
+      {
+        "id": "OS_RegistersEmail:OS_Person:dana reyes->OS_Email:d.reyes@acmerobotics.example",
+        "kind": "OS_RegistersEmail",
+        "start": {
+          "match_by": "id",
+          "value": "OS_Person:dana reyes"
+        },
+        "end": {
+          "match_by": "id",
+          "value": "OS_Email:d.reyes@acmerobotics.example"
+        },
+        "properties": {
+          "evidence": "GitHub commit email found in public repo dreyes/infra-tools",
+          "confidence": "high",
+          "likelihood": "almost-certain"
+        }
+      },
+      {
+        "id": "OS_RegistersEmail:OS_Person:sam porter->OS_Email:s.porter@acmerobotics.example",
+        "kind": "OS_RegistersEmail",
+        "start": {
+          "match_by": "id",
+          "value": "OS_Person:sam porter"
+        },
+        "end": {
+          "match_by": "id",
+          "value": "OS_Email:s.porter@acmerobotics.example"
+        },
+        "properties": {
+          "evidence": "pattern match first.last@ on a public roster PDF",
+          "confidence": "medium",
+          "likelihood": "likely"
+        }
+      },
+      {
+        "id": "OS_ResolvesTo:OS_Subdomain:api.acmerobotics.example->OS_IPAddress:192.0.2.50",
+        "kind": "OS_ResolvesTo",
+        "start": {
+          "match_by": "id",
+          "value": "OS_Subdomain:api.acmerobotics.example"
+        },
+        "end": {
+          "match_by": "id",
+          "value": "OS_IPAddress:192.0.2.50"
+        },
+        "properties": {
+          "evidence": "DNS A record via 1.1.1.1, retrieved 2026-12-27",
+          "confidence": "high",
+          "likelihood": "almost-certain"
+        }
+      },
+      {
+        "id": "OS_ResolvesTo:OS_Subdomain:git.acmerobotics.example->OS_IPAddress:192.0.2.30",
+        "kind": "OS_ResolvesTo",
+        "start": {
+          "match_by": "id",
+          "value": "OS_Subdomain:git.acmerobotics.example"
+        },
+        "end": {
+          "match_by": "id",
+          "value": "OS_IPAddress:192.0.2.30"
+        },
+        "properties": {
+          "evidence": "DNS A record via 1.1.1.1, retrieved 2026-12-27",
+          "confidence": "high",
+          "likelihood": "almost-certain"
+        }
+      },
+      {
+        "id": "OS_ResolvesTo:OS_Subdomain:mail.acmerobotics.example->OS_IPAddress:192.0.2.10",
+        "kind": "OS_ResolvesTo",
+        "start": {
+          "match_by": "id",
+          "value": "OS_Subdomain:mail.acmerobotics.example"
+        },
+        "end": {
+          "match_by": "id",
+          "value": "OS_IPAddress:192.0.2.10"
+        },
+        "properties": {
+          "evidence": "DNS A record via 1.1.1.1, retrieved 2026-12-27",
+          "confidence": "high",
+          "likelihood": "almost-certain"
+        }
+      },
+      {
+        "id": "OS_ResolvesTo:OS_Subdomain:old-vpn.acmerobotics.example->OS_IPAddress:198.51.100.77",
+        "kind": "OS_ResolvesTo",
+        "start": {
+          "match_by": "id",
+          "value": "OS_Subdomain:old-vpn.acmerobotics.example"
+        },
+        "end": {
+          "match_by": "id",
+          "value": "OS_IPAddress:198.51.100.77"
+        },
+        "properties": {
+          "evidence": "DNS A record via 1.1.1.1, retrieved 2026-12-27",
+          "confidence": "high",
+          "likelihood": "almost-certain"
+        }
+      },
+      {
+        "id": "OS_ResolvesTo:OS_Subdomain:status.acmerobotics.example->OS_IPAddress:192.0.2.40",
+        "kind": "OS_ResolvesTo",
+        "start": {
+          "match_by": "id",
+          "value": "OS_Subdomain:status.acmerobotics.example"
+        },
+        "end": {
+          "match_by": "id",
+          "value": "OS_IPAddress:192.0.2.40"
+        },
+        "properties": {
+          "evidence": "DNS A record via 1.1.1.1, retrieved 2026-12-27",
+          "confidence": "high",
+          "likelihood": "almost-certain"
+        }
+      },
+      {
+        "id": "OS_ResolvesTo:OS_Subdomain:vpn.acmerobotics.example->OS_IPAddress:192.0.2.20",
+        "kind": "OS_ResolvesTo",
+        "start": {
+          "match_by": "id",
+          "value": "OS_Subdomain:vpn.acmerobotics.example"
+        },
+        "end": {
+          "match_by": "id",
+          "value": "OS_IPAddress:192.0.2.20"
+        },
+        "properties": {
+          "evidence": "DNS A record via 1.1.1.1, retrieved 2026-12-27",
+          "confidence": "high",
+          "likelihood": "almost-certain"
+        }
+      },
+      {
+        "id": "OS_UsesEmailPattern:OS_Org:acme robotics->OS_Email:d.reyes@acmerobotics.example",
+        "kind": "OS_UsesEmailPattern",
+        "start": {
+          "match_by": "id",
+          "value": "OS_Org:acme robotics"
+        },
+        "end": {
+          "match_by": "id",
+          "value": "OS_Email:d.reyes@acmerobotics.example"
+        },
+        "properties": {
+          "evidence": "harvested addresses follow first.last@acmerobotics.example (7 of 9 harvested addresses match)",
+          "confidence": "high",
+          "likelihood": "almost-certain"
+        }
+      },
+      {
+        "id": "OS_WorksAt:OS_Person:dana reyes->OS_Org:acme llc",
+        "kind": "OS_WorksAt",
+        "start": {
+          "match_by": "id",
+          "value": "OS_Person:dana reyes"
+        },
+        "end": {
+          "match_by": "id",
+          "value": "OS_Org:acme llc"
+        },
+        "properties": {
+          "evidence": "name collision on two search results; needs a second source",
+          "confidence": "low",
+          "likelihood": "unlikely"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "data": {
+    "domain": "example.com",
+    "pattern": "{first}.{last}",
+    "emails": [
+      {"value": "jane.doe@example.com", "first_name": "Jane", "last_name": "Doe", "position": "CEO", "verification": {"status": "valid"}},
+      {"value": "john.smith@example.com", "first_name": "John", "last_name": "Smith", "position": "IT", "verification": {"status": "valid"}}
+    ]
+  },
+  "meta": {"results": 2, "limit": 10}
+}

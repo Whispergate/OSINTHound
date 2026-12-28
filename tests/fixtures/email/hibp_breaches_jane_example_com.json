@@ -1,0 +1,26 @@
+[
+  {
+    "Name": "Example2024",
+    "Title": "Example Forum 2024",
+    "Domain": "exampleforum.com",
+    "BreachDate": "2024-03-01",
+    "PwnCount": 8123456,
+    "IsVerified": true,
+    "IsSensitive": false,
+    "DataClasses": ["Email addresses", "Usernames", "IP addresses"],
+    "Description": "In March 2024 the example forum suffered a breach that exposed email addresses and usernames.",
+    "LogoType": "svg"
+  },
+  {
+    "Name": "OldMail",
+    "Title": "OldMail Service",
+    "Domain": "oldmail.example",
+    "BreachDate": "2019-08-11",
+    "PwnCount": 1029384,
+    "IsVerified": false,
+    "IsSensitive": false,
+    "DataClasses": ["Email addresses"],
+    "Description": "An archive of an old webmail service circulated in August 2019.",
+    "LogoType": "svg"
+  }
+]
