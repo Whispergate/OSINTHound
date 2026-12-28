@@ -223,15 +223,6 @@ files, and the BloodHound push flow is asserted request-by-request against a
 mocked client. Pushes to `main` run the suite and publish the extension
 bundle as a GitHub release (see `.github/workflows/release.yml`).
 
-## Notes on ethics
-
-OSINTHound exists for investigations you are authorized to run: your own
-attack surface, your clients, or public-figure research with a legitimate
-purpose. It does not crack credentials, attempt logins, or help with
-harassment; the breach module deliberately cannot output anything beyond
-"this address was in this breach". The authorization gate on workspace
-creation is there to make you think for a second before you start.
-
 ## Credits
 
 The methodology comes from the analyst library this project was built
